@@ -1,2 +1,22 @@
 #!/usr/bin/env bash
+clear
 
+h=${1:-$$}
+MAX_ITERATION=200
+printf "\033[0;36m\u1368C(h) -*- %d Iteration\u1368\033[0m\n" $MAX_ITERATION
+for ((i=0; i<=$MAX_ITERATION; i++))
+do
+    COLWIDTH=%7d
+    printf "$COLWIDTH\t" $h
+    (( reminder = h % 2))
+    if [[ $reminder -eq 0 ]];then
+        ((h /= 2 ))
+    else
+        ((h = h*3 + 1))
+    fi
+    ((COLUMNS=10))
+    if ((i%COLUMNS == 0 ));then
+        echo
+    fi
+done
+exit 0
